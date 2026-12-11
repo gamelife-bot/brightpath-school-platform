@@ -35,7 +35,7 @@ export async function renderNotifications(ctx){
       const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
       if(permission!=='granted')throw Error('Browser alert permission was not granted');
       localStorage.setItem(key,'yes');enable.textContent='Browser alerts enabled';
-      notice('Browser alerts enabled while BrightPath is open in a tab');
+      notice('Browser alerts enabled while KiddlyNest is open in a tab');
      }catch(err){notice(err.message,'error')}
     };
    }
@@ -165,7 +165,7 @@ export async function renderDailySummary(ctx){
    {title:'😊 Mood, play & care',items:logs.filter(x=>!['meal','nap'].includes(x.event_type))},
   ];
   const selected=kids.find(k=>k.id===id);
-  return '<div class="bp-summary-paper"><div class="bp-summary-brand"><span>✦ brightpath.</span><span>Daily care summary</span></div>'+
+  return '<div class="bp-summary-paper"><div class="bp-summary-brand"><span>✦ KiddlyNest.</span><span>Daily care summary</span></div>'+
    '<div class="bp-summary-head"><div><span>YOUR LITTLE ONE’S DAY</span><h2>'+e(selected?.full_name||'Child')+'</h2><p>'+e(dateLabel(date))+'</p></div><span class="bp-summary-illustration">🧸</span></div>'+
    '<div class="bp-summary-stats">'+[['Attendance',att?.status||'Not recorded'],['Photos / videos',videos.length+' shared'],['New milestones',mill.length+' recorded']].map(([k,v])=>
     '<div><small>'+k+'</small><strong>'+e(v)+'</strong></div>').join('')+'</div>'+

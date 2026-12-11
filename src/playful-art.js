@@ -1,5 +1,5 @@
 /**
- * BrightPath-owned vector illustrations.
+ * KiddlyNest-owned vector illustrations.
  * Lightweight, inline and responsive; no stock child photos or third-party fonts.
  * Every illustration is decorative and has no student-specific content.
  */

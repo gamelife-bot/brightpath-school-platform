@@ -1,5 +1,5 @@
 /**
- * One school-specific local clock for all BrightPath roles and modules.
+ * One school-specific local clock for all KiddlyNest roles and modules.
  * School settings, not the viewer's browser timezone, decide the school day.
  * The currently active school in this browser tab controls the clock.
  */

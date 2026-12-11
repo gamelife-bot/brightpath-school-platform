@@ -1,4 +1,4 @@
-/* BrightPath preschool-first home: warmer, richer illustrations, unmistakable early-years character. */
+/* KiddlyNest preschool-first home: warmer, richer illustrations, unmistakable early-years character. */
 .ql-page{--ql-deep:#245f50;--ql-mid:#3c9b80;--ql-muted:#67857a;--ql-cream:#fffdf5;background:#fffdf5;color:#285f52}
 .ql-page .ql-kinder-hero{position:relative;display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:3%;align-items:center;max-width:none;padding:78px max(4%,calc((100vw - 1420px)/2)) 105px;min-height:690px;overflow:hidden;background:radial-gradient(ellipse at 5% 22%,#ffedc9 0,transparent 30%),radial-gradient(ellipse at 83% 38%,#cef0e1 0,transparent 52%),linear-gradient(180deg,#fffaf0,#fffdf4 78%,#f5fbea)}
 .ql-kinder-hero:before{content:"";position:absolute;left:-2%;right:-2%;bottom:-4px;height:44px;background:#fffdf5;clip-path:polygon(0 45%,7% 60%,13% 35%,20% 54%,27% 24%,34% 46%,41% 22%,49% 54%,57% 27%,66% 51%,74% 31%,83% 60%,91% 35%,100% 53%,100% 100%,0 100%);z-index:4}

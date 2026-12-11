@@ -370,15 +370,15 @@ export async function renderSchoolPage(ctx,tab){
  }
  if(tab==='support'){
   const tickets=await read(db,'bp_support_tickets',q=>q.eq('school_id',sid).order('created_at',{ascending:false}));
-  const html=heading('HELP DESK','BrightPath support','Reach the platform team about account, school or subscription matters.')+
+  const html=heading('HELP DESK','KiddlyNest support','Reach the platform team about account, school or subscription matters.')+
    '<div class="mw-two mw-two-side">'+box('New support request',
     '<form id="mw-support-form" class="mw-form">'+field('Subject',input('mw-support-subject','What can we help with?','text','minlength="5" maxlength="160" required'))+
     field('Your message',textarea('mw-support-details','Describe the issue…','minlength="10" maxlength="3000" required'))+
     actions(button('Submit support request','mw-support-submit','primary','type="submit"'))+'</form>')+
    box('Support status','<div class="mw-split-stats"><div><strong>'+tickets.filter(t=>t.status!=='resolved').length+'</strong><small>Open requests</small></div><div><strong>'+tickets.filter(t=>t.status==='resolved').length+'</strong><small>Resolved</small></div></div>')+'</div>'+
    box('Your requests',tickets.length?'<div class="mw-ticket-list">'+tickets.map(t=>
-    '<article class="mw-notice-entry"><div class="mw-line-between"><div><strong>'+e(t.subject)+'</strong><small>'+dateLabel(t.created_at)+'</small></div>'+status(t.status)+'</div><p>'+e(t.details)+'</p>'+(t.owner_reply?'<div class="mw-reply"><b>BrightPath team</b><p>'+e(t.owner_reply)+'</p></div>':'')+'</article>'
-   ).join('')+'</div>':empty('✉','No support requests','Your messages to BrightPath will appear here.'));
+    '<article class="mw-notice-entry"><div class="mw-line-between"><div><strong>'+e(t.subject)+'</strong><small>'+dateLabel(t.created_at)+'</small></div>'+status(t.status)+'</div><p>'+e(t.details)+'</p>'+(t.owner_reply?'<div class="mw-reply"><b>KiddlyNest team</b><p>'+e(t.owner_reply)+'</p></div>':'')+'</article>'
+   ).join('')+'</div>':empty('✉','No support requests','Your messages to KiddlyNest will appear here.'));
   return{html,bind(){
    form('mw-support-form',async()=>{
     await write(db,'bp_support_tickets',{school_id:sid,requester_user_id:user.id,subject:v('mw-support-subject'),details:v('mw-support-details')});await reload();

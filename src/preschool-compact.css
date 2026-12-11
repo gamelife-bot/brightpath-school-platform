@@ -1,4 +1,4 @@
-/* BrightPath compact landing page — intentional density without losing readability.
+/* KiddlyNest compact landing page — intentional density without losing readability.
    Applies only to marketing home, not authenticated school portals. */
 
 .ql-page .ql-kinder-hero {
@@ -258,4 +258,10 @@
   .ql-quiet-illustration::after,
   .ql-quiet-illustration .ql-doodle { display: none; }
   .ql-page .ql-quiet-board { transform: none; }
+}
+
+@media (max-width: 380px) {
+  .ql-page .ql-nav .ql-brand { font-size: 17px; gap: 5px; }
+  .ql-page .ql-nav .ql-brand-star { width: 26px; height: 26px; font-size: 19px; }
+  .ql-page .ql-nav-actions .ql-btn { padding-inline: 8px; }
 }

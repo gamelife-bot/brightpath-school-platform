@@ -55,7 +55,7 @@ function signPanel(doc){
  '<form class="mw-form" id="bp-sign-form-'+e(doc.id)+'">'+
  field('Your full name',input('bp-sign-name-'+doc.id,'Enter your full name','text','required minlength="3" maxlength="140"'))+
  '<label class="mw-check-label"><input type="checkbox" id="bp-sign-attest-'+e(doc.id)+'" required><span>I have read the document displayed above and intend to sign this specific statement using the drawing or image I provided.</span></label>'+
- '<p class="bp-private-hint">BrightPath records who signed and when. This is a basic electronic acknowledgment—not a certified advanced digital signature. It does not replace independent identity verification or separate parental consent where required.</p>'+
+ '<p class="bp-private-hint">KiddlyNest records who signed and when. This is a basic electronic acknowledgment—not a certified advanced digital signature. It does not replace independent identity verification or separate parental consent where required.</p>'+
  button('Sign this document','bp-sign-submit-'+doc.id,'primary','type="submit"')+'</form></div>';
 }
 export async function renderSignatures(ctx){

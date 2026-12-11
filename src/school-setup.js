@@ -55,7 +55,7 @@ export async function renderSchoolSetup(ctx){
  checks[6].done=details.some(x=>x.emergency_contact_name&&x.emergency_contact_phone);
  const completed=checks.filter(x=>x.done).length,pct=Math.round(100*completed/checks.length);
  const html=heading('DAYCARE SETUP','Your school launch checklist')+
- '<div class="bp-setup-hero"><div><span class="bp-overline">WELCOME TO BRIGHTPATH</span><h2>'+e(schools[0]?.name||'Your daycare')+'</h2><div class="bp-setup-progress"><div style="width:'+pct+'%"></div></div><strong>'+completed+' of '+checks.length+' steps completed · '+pct+'%</strong></div><div class="bp-setup-illustration" aria-hidden="true">🧸<span>✦</span></div></div>'+
+ '<div class="bp-setup-hero"><div><span class="bp-overline">WELCOME TO KIDDLYNEST</span><h2>'+e(schools[0]?.name||'Your daycare')+'</h2><div class="bp-setup-progress"><div style="width:'+pct+'%"></div></div><strong>'+completed+' of '+checks.length+' steps completed · '+pct+'%</strong></div><div class="bp-setup-illustration" aria-hidden="true">🧸<span>✦</span></div></div>'+
  '<div class="bp-setup-grid">'+checks.map(c=>'<article class="bp-setup-step '+(c.done?'bp-setup-done':'')+'"><div class="bp-setup-step-icon">'+c.icon+'</div>'+
  '<div class="bp-setup-step-copy"><div class="bp-setup-step-top"><span>STEP '+c.id+'</span>'+pill(c.done?'Completed':'To do',c.done?'green':'amber')+'</div>'+
  '<h3>'+e(c.label)+'</h3><p>'+e(c.desc)+'</p><button class="mw-btn mw-btn-outline" type="button" data-setup-go="'+c.tab+'">'+e(c.cta)+' ↗</button></div></article>').join('')+'</div>'+

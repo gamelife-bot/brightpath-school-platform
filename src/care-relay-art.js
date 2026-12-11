@@ -11,7 +11,7 @@ export function careRelayArt({small=false}={}){
  '<path d="M238 400Q292 338 348 323L419 323Q363 353 361 400Z" fill="#ffeac9" opacity=".98"/>'+
  '<g transform="translate(284 128)"><rect x="0" y="64" width="235" height="194" rx="17" fill="#fff9ed" stroke="#e7caa0" stroke-width="4"/>'+
  '<path d="M-18 79L112-6L251 79" fill="#55ae95" stroke="#338a77" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>'+
- '<rect x="74" y="7" width="79" height="34" rx="13" fill="#ffe29a" stroke="#f4d38b" stroke-width="3"/><text x="113" y="29" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#45836d" text-anchor="middle">brightpath</text>'+
+ '<rect x="74" y="7" width="79" height="34" rx="13" fill="#ffe29a" stroke="#f4d38b" stroke-width="3"/><text x="113" y="29" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#45836d" text-anchor="middle">KiddlyNest</text>'+
  '<g><rect x="25" y="105" width="59" height="63" rx="10" fill="#a9e0d0" stroke="#338d78" stroke-width="4"/><path d="M54 105v63M25 136h59" stroke="#338d78" stroke-width="3"/>'+
  '<rect x="152" y="105" width="59" height="63" rx="10" fill="#a9e0d0" stroke="#338d78" stroke-width="4"/><path d="M181 105v63M152 136h59" stroke="#338d78" stroke-width="3"/></g>'+
  '<rect x="96" y="176" width="63" height="82" rx="12" fill="#e8ae7d" stroke="#d49a67" stroke-width="4"/><circle cx="145" cy="221" r="5" fill="#fff6e7"/></g>'+

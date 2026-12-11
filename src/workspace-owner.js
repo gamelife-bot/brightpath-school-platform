@@ -22,7 +22,7 @@ export async function renderOwnerPage(ctx,tab){
    read(db,'bp_activities',q=>q.order('created_at',{ascending:false}).limit(100))
   ]);
   const html=heading('PLATFORM CONTROL CENTER','Good to see you, '+(user.name?.split(' ')[0]||'Owner'))+
-  '<div class="mw-metrics">'+stat('Total schools',n(schools.length),'🏫','teal','Registered on BrightPath')+
+  '<div class="mw-metrics">'+stat('Total schools',n(schools.length),'🏫','teal','Registered on KiddlyNest')+
   stat('School accounts',n(members.filter(m=>m.active).length),'♙','blue','Approved members')+
   stat('Registered users',n(profiles.length),'👥','amber','Across your platform')+
   stat('Learning updates',n(activities.length),'📈','violet','Recent recorded activities')+'</div>'+
@@ -122,7 +122,7 @@ export async function renderOwnerPage(ctx,tab){
   const counts=schools.map(s=>({school:s,students:students.filter(x=>x.school_id===s.id).length,classes:classes.filter(x=>x.school_id===s.id).length,activities:activities.filter(x=>x.school_id===s.id).length}));
   const html=heading('PLATFORM INSIGHTS','Activity monitor')+
    '<div class="mw-metrics">'+stat('Students',n(students.length),'🎒','teal')+stat('Classes',n(classes.length),'📗','blue')+stat('Recent activities',n(activities.length),'✎','violet')+stat('Attendance entries',n(attendance.length),'✓','amber')+'</div>'+
-   box('School performance',counts.length?table(['School','Classes','Students','Recent posts'],counts.map(o=>tr([e(o.school.name),n(o.classes),n(o.students),n(o.activities)]))):empty('📊','No school activity','School enrollment and activity will appear once schools start using BrightPath.'))+
+   box('School performance',counts.length?table(['School','Classes','Students','Recent posts'],counts.map(o=>tr([e(o.school.name),n(o.classes),n(o.students),n(o.activities)]))):empty('📊','No school activity','School enrollment and activity will appear once schools start using KiddlyNest.'))+
    box('Latest learning activity',activities.length?table(['School','Activity','Subject','Score','Date'],activities.slice(0,20).map(a=>tr([e(schools.find(s=>s.id===a.school_id)?.name||'School'),e(a.title),e(a.subject),pill(a.score+'%','green'),dateLabel(a.created_at)]))):empty('✏️','Learning feed is empty','Teacher activity updates will show here.'));
   return{html};
  }
@@ -150,7 +150,7 @@ export async function renderOwnerPage(ctx,tab){
      field('Status',select('mw-ticket-status-'+e(t.id),
       ['open','in_progress','resolved'].map(s=>'<option '+(s===t.status?'selected':'')+' value="'+s+'">'+s.replace('_',' ')+'</option>').join('')))+
       button('Save response','mw-save-ticket-'+e(t.id),'outline','type="submit"')+'</form>')
-    ).join('')+'</div>':empty('📬','Support inbox is clear','Schools can contact BrightPath from their administration portal.'));
+    ).join('')+'</div>':empty('📬','Support inbox is clear','Schools can contact KiddlyNest from their administration portal.'));
   return{html,bind(){
    for(const t of tickets)form('mw-ticket-'+t.id,async()=>{
     await update(db,'bp_support_tickets',{status:v('mw-ticket-status-'+t.id),owner_reply:v('mw-ticket-reply-'+t.id),updated_at:new Date().toISOString()},{id:t.id});

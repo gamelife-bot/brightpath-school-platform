@@ -1,5 +1,5 @@
 /**
- * BrightPath original preschool artwork — wholly vector, lightweight and
+ * KiddlyNest original preschool artwork — wholly vector, lightweight and
  * intentionally fictional. No images or identity of any real child are used.
  */
 export function preschoolHeroArt(){

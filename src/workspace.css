@@ -1,4 +1,4 @@
-/* BrightPath school platform workspace — modern, focused, role-specific */
+/* KiddlyNest school platform workspace — modern, focused, role-specific */
 :root{--mw-bg:#f5f8fa;--mw-ink:#203a49;--mw-muted:#78909b;--mw-line:#e5edf0;--mw-green:#087f70}
 .mw-app{display:flex;min-height:100vh;background:#f5f8fa;color:var(--mw-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
 .mw-sidebar{width:245px;flex:0 0 245px;background:#153844;color:#e8f3f4;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:12;box-shadow:7px 0 35px #183f4910}

@@ -12,18 +12,18 @@ const features=[
  {icon:'✍️',tone:'peach',label:'Administration, not teacher paperwork',title:'Parent signatures and school feedback.',body:'Families draw or upload a signature, answer short surveys, and message administration—without adding more teacher forms.'}
 ];
 const faq=[
- ['Does BrightPath write daily reports for teachers?','It prepares a summary from existing records for teachers to review. Drafts stay private until shared.'],
+ ['Does KiddlyNest write daily reports for teachers?','It prepares a summary from existing records for teachers to review. Drafts stay private until shared.'],
  ['Does Quiet Classroom record audio or use external AI?','No. Quiet Classroom uses authorized school records. It does not record classroom audio or send child information to external AI services.'],
  ['Must teachers upload photographs every day?','No. Photos and milestones are optional unless a school’s own policy requires specific records. Parents only see permitted media associated with their child.'],
  ['Can the school collect signatures and parent feedback?','Yes. Approved parents can sign a specific school document by drawing or uploading a signature, answer short private surveys, and send reviews directly to school administration.'],
  ['Can schools try it before changing their routine?','Yes. Use the role previews below or open School Administration to begin setup.'],
- ['Does it work without internet or automatically send SMS?','BrightPath requires an internet connection. Updates appear in the portal. External SMS and email notifications are unavailable.']
+ ['Does it work without internet or automatically send SMS?','KiddlyNest requires an internet connection. Updates appear in the portal. External SMS and email notifications are unavailable.']
 ];
 
 const door=(root,path)=>root+path+'/';
 export function renderLanding(app,root){
  const go=(route)=>door(root,route);
- const nav='<header class="ql-nav" id="top"><a class="ql-brand mark-logo" href="'+go('home')+'" aria-label="BrightPath home"><span class="ql-brand-star">✦</span><span>brightpath<span>.</span></span></a>'+
+ const nav='<header class="ql-nav" id="top"><a class="ql-brand mark-logo" href="'+go('home')+'" aria-label="KiddlyNest home"><span class="ql-brand-star">✦</span><span>KiddlyNest<span>.</span></span></a>'+
   '<nav class="ql-nav-links" id="ql-nav-links" aria-label="Main navigation"><a href="#how">How it works</a><a href="#relay">Care Relay</a><a href="#quiet">Quiet Classroom</a><a href="#experience">Role previews</a><a href="#questions">FAQs</a><a href="'+go('pricing')+'">Pricing</a></nav>'+
   '<div class="ql-nav-actions"><button class="ql-btn ql-btn-dark" type="button" id="ql-open-portals" aria-haspopup="dialog" aria-controls="sign-in">Sign in / Sign up</button></div>'+
   '<button type="button" class="ql-menu" id="ql-menu" aria-label="Open navigation" aria-controls="ql-nav-links" aria-expanded="false"><span>☰</span></button></header>';
@@ -40,14 +40,14 @@ export function renderLanding(app,root){
  const hero='<section class="ql-hero ql-kinder-hero"><div class="ql-hero-sprinkles" aria-hidden="true"><span>✳</span><span>✦</span><span>♥</span><span>✿</span></div>'+
   '<div class="ql-hero-content"><span class="ql-eyebrow">🌼 A HAPPY LITTLE WORLD FOR EARLY LEARNERS</span>'+
   '<h1>Little hands.<br><em>Big discoveries.</em><br><span>Happy families.</span></h1>'+
-  '<p>BrightPath connects families and preschool staff through daily care and classroom updates.</p>'+
+  '<p>KiddlyNest connects families and preschool staff through daily care and classroom updates.</p>'+
   '<div class="ql-hero-proof"><span><b>✓</b> Designed for toddlers & preschoolers</span><span><b>✓</b> Private family moments</span><span><b>✓</b> Less teacher paperwork</span></div>'+
   '<div class="ql-hero-handnote" aria-hidden="true"><span>✏️</span><span>Made for<br>little smiles!</span></div></div>'+
   '<div class="ql-kids-hero-visual"><div class="ql-kids-hero-scene">'+preschoolHeroArt()+'</div>'+
   '<div class="ql-kids-sun-sticker" aria-hidden="true">☀️</div><div class="ql-kids-rainbow-sticker" aria-hidden="true">🌈</div>'+
   '<div class="ql-kids-scene-badge"><span>🧸</span><div><b>Learning through play</b><small>Every little moment matters</small></div></div>'+
   '<div class="ql-kids-speech-sticker">Look what<br>I made! <span>✦</span></div></div></section>';
- const strip='<div class="ql-brightbar" aria-label="BrightPath principles"><span>☀️ PLAY FIRST</span><i>✳</i><span>🧸 PRESCHOOL HEART</span><i>✳</i><span>🔐 PRIVATE BY DESIGN</span><i>✳</i><span>🍎 TEACHER FRIENDLY</span></div>';
+ const strip='<div class="ql-brightbar" aria-label="KiddlyNest principles"><span>☀️ PLAY FIRST</span><i>✳</i><span>🧸 PRESCHOOL HEART</span><i>✳</i><span>🔐 PRIVATE BY DESIGN</span><i>✳</i><span>🍎 TEACHER FRIENDLY</span></div>';
  const momentsList=[
   {type:'play',tag:'01 · PLAY',title:'Paint, play & discover',note:'Their imagination has no limits.',color:'peach'},
   {type:'meal',tag:'02 · CARE',title:'Little bites, big smiles',note:'The everyday moments matter.',color:'yellow'},
@@ -56,15 +56,15 @@ export function renderLanding(app,root){
  ];
  const momentsSection='<section class="ql-tiny-world" id="tiny-world"><div class="ql-tiny-world-wrap"><div class="ql-tiny-world-top">'+
   '<div><span class="ql-kicker">🎈 A DAY IN THEIR LITTLE WORLD</span><h2>Messy hands. Happy hearts.<br><em>Memories worth sharing.</em></h2></div>'+
-  '<p>Finger painting, snack time, naps, new friends... every child’s day is a story. BrightPath helps schools share the real moments that matter, privately with families.</p></div>'+
+  '<p>Finger painting, snack time, naps, new friends... every child’s day is a story. KiddlyNest helps schools share the real moments that matter, privately with families.</p></div>'+
   '<div class="ql-tiny-moment-grid">'+momentsList.map(x=>'<article class="ql-tiny-moment ql-tiny-'+x.color+'"><div class="ql-tiny-moment-art">'+momentArt(x.type)+'</div><div class="ql-tiny-moment-copy"><small>'+x.tag+'</small><h3>'+x.title+'</h3><p>'+x.note+'</p></div><span class="ql-tiny-moment-doodle" aria-hidden="true">✿</span></article>').join('')+'</div>'+
   '<div class="ql-tiny-world-legend"><span>💛 Every child is unique</span><span>🛡️ Private and consent-aware</span><span>🍎 Teachers choose what to share</span></div></div></section>';
- const how='<section class="ql-section ql-how" id="how"><div class="ql-section-head"><span class="ql-kicker">THE BRIGHTPATH DIFFERENCE</span><h2>One happy moment.<br><em>Shared with so much love.</em></h2><p>A teacher should be with children, not buried in forms. One genuine classroom update can help families feel connected without extra typing.</p></div>'+
+ const how='<section class="ql-section ql-how" id="how"><div class="ql-section-head"><span class="ql-kicker">THE KIDDLYNEST DIFFERENCE</span><h2>One happy moment.<br><em>Shared with so much love.</em></h2><p>A teacher should be with children, not buried in forms. One genuine classroom update can help families feel connected without extra typing.</p></div>'+
  '<div class="ql-outcomes"><article><span class="ql-outcome-no">01</span><div class="ql-outcome-icon">🍎</div><h3>Teacher records once</h3><p>Mark attendance, log one group activity, or share a permitted photo. Review who actually participated.</p><span class="ql-outcome-bottom">A SMALL, INTENTIONAL ACTION</span></article>'+
  '<div class="ql-outcome-arrow" aria-hidden="true">↗</div><article><span class="ql-outcome-no">02</span><div class="ql-outcome-icon">✦</div><h3>Quiet Classroom organizes</h3><p>Existing facts become a daily summary and a reviewable draft. No extra typing, no invented data.</p><span class="ql-outcome-bottom">THE ASSISTANT DOES THE ORGANIZING</span></article>'+
  '<div class="ql-outcome-arrow" aria-hidden="true">↗</div><article><span class="ql-outcome-no">03</span><div class="ql-outcome-icon">💌</div><h3>Family sees their child</h3><p>Linked parents view private updates, milestones and authorized media—without a classroom WhatsApp group.</p><span class="ql-outcome-bottom">ONE FAMILY, THEIR OWN STORY</span></article></div></section>';
  const relaySection='<section class="ql-relay" id="relay"><div class="ql-relay-wrapper"><div class="ql-relay-left">'+
-  '<span class="ql-kicker">🌈 THE HEART OF BRIGHTPATH</span><h2>One little day.<br><em>Two worlds connected.</em></h2>'+
+  '<span class="ql-kicker">🌈 THE HEART OF KIDDLYNEST</span><h2>One little day.<br><em>Two worlds connected.</em></h2>'+
   '<p>From that first sleepy goodbye to the final wave at the school gate, parents and teachers can care for a child together—without sharing everyone’s private information or filling endless forms.</p>'+
   '<div class="ql-relay-controls" role="tablist" aria-label="A day with Care Relay">'+
   '<button type="button" role="tab" id="ql-relay-tab-morning" aria-selected="true" aria-controls="ql-relay-story" data-ql-relay="morning">☀️ Morning</button>'+
@@ -85,8 +85,8 @@ export function renderLanding(app,root){
   '<div class="ql-quiet-checks"><p><span>✓</span> A quick checklist, not an extra daily report</p><p><span>✓</span> Class-wide activity templates and present-child selection</p><p><span>✓</span> Parent drafts that stay private until someone acts</p><p><span>✓</span> No external AI or always-on classroom listening</p></div></div></div></section>';
  const featureHtml='<section class="ql-section ql-features" id="features"><div class="ql-section-head"><span class="ql-kicker">THOUGHTFUL DETAILS, NOT MORE CLUTTER</span><h2>All the little things<br><em>that make a big difference.</em></h2><p>Thoughtfully made for the people who care for little learners: parents, teachers and the school family.</p></div>'+
  '<div class="ql-feature-grid">'+features.map(x=>'<article class="ql-feature ql-f-'+x.tone+'"><div class="ql-feature-top"><span>'+x.icon+'</span><small>'+x.label+'</small></div><h3>'+x.title+'</h3><p>'+x.body+'</p><span aria-hidden="true" class="ql-feature-decoration">✦</span></article>').join('')+'</div></section>';
- const preview='<section class="ql-section ql-experience" id="experience"><div class="ql-section-head"><span class="ql-kicker">STEP INSIDE BRIGHTPATH</span><h2>A special place for<br><em>everyone who cares.</em></h2><p>Choose a role to see example screens.</p></div>'+
- '<div class="ql-role-tabs" role="tablist" aria-label="Choose a BrightPath role"><button type="button" role="tab" id="ql-tab-teacher" aria-selected="true" aria-controls="ql-role-output" data-role="teacher">🍎 Teacher</button><button type="button" role="tab" id="ql-tab-parent" aria-selected="false" aria-controls="ql-role-output" data-role="parent">💛 Parent</button><button type="button" role="tab" id="ql-tab-school" aria-selected="false" aria-controls="ql-role-output" data-role="school">🏫 School team</button></div>'+
+ const preview='<section class="ql-section ql-experience" id="experience"><div class="ql-section-head"><span class="ql-kicker">STEP INSIDE KIDDLYNEST</span><h2>A special place for<br><em>everyone who cares.</em></h2><p>Choose a role to see example screens.</p></div>'+
+ '<div class="ql-role-tabs" role="tablist" aria-label="Choose a KiddlyNest role"><button type="button" role="tab" id="ql-tab-teacher" aria-selected="true" aria-controls="ql-role-output" data-role="teacher">🍎 Teacher</button><button type="button" role="tab" id="ql-tab-parent" aria-selected="false" aria-controls="ql-role-output" data-role="parent">💛 Parent</button><button type="button" role="tab" id="ql-tab-school" aria-selected="false" aria-controls="ql-role-output" data-role="school">🏫 School team</button></div>'+
  '<div class="ql-role-content" id="ql-role-output" role="tabpanel" aria-labelledby="ql-tab-teacher"><div class="ql-role-art"><div class="ql-role-scene" id="ql-role-scene"><div class="ql-role-kids-art" id="ql-role-kids-art">'+welcomeArt('teacher')+'</div><div class="ql-role-scene-paper"><span>✓ Attendance</span><span>☀️ Group updates</span><span>📔 Factual recaps</span></div></div></div>'+
  '<div class="ql-role-copy"><span id="ql-role-tag">TEACHER VIEW</span><h3 id="ql-role-title">The children come first.</h3><p id="ql-role-desc">One small group update can support daily family records. Quiet Classroom shows what’s missing without making optional moments mandatory.</p>'+
  '<div id="ql-role-points" class="ql-role-points"><span>✓ Real classroom facts</span><span>✓ No repetitive daily essays</span><span>✓ Fast mobile actions</span></div></div></div></section>';
@@ -105,8 +105,8 @@ export function renderLanding(app,root){
  '<div><span>✍️</span><b>Guardian acknowledgments</b><small>Sign school documents without giving staff a reusable signature.</small></div>'+
  '<div><span>👩‍🏫</span><b>Staff keep their judgment</b><small>Nothing claims a care moment happened unless someone recorded it.</small></div></div></section>';
  const questions='<section class="ql-section ql-faq" id="questions"><div class="ql-section-head"><span class="ql-kicker">GOOD QUESTIONS DESERVE CLEAR ANSWERS</span><h2>Questions we would<br><em>ask, too.</em></h2></div><div class="ql-faq-list">'+faq.map(([title,body],idx)=>'<details '+(idx===0?'open':'')+'><summary><span>'+String(idx+1).padStart(2,'0')+'</span>'+title+'<b aria-hidden="true">+</b></summary><p>'+body+'</p></details>').join('')+'</div></section>';
- const footer='<footer class="ql-footer"><div class="ql-footer-top"><div><a class="ql-brand mark-logo" href="'+go('home')+'"><span class="ql-brand-star">✦</span><span>brightpath<span>.</span></span></a><p>More time with little learners.<br>Closer connections with families.</p></div><div><b>Explore</b><a href="#how">How it works</a><a href="#quiet">Quiet Classroom</a><a href="#experience">Role previews</a><a href="'+go('pricing')+'">Plans & pricing</a></div><div><b>Important</b><a href="#privacy">Child privacy</a><a href="#questions">FAQ</a><a href="#teacher-time">Time calculator</a></div></div>'+
- '<div class="ql-footer-bottom"><span>© BrightPath · Built for everyday childhood.</span><span>✦ Little moments. Big futures.</span></div></footer>';
+ const footer='<footer class="ql-footer"><div class="ql-footer-top"><div><a class="ql-brand mark-logo" href="'+go('home')+'"><span class="ql-brand-star">✦</span><span>KiddlyNest<span>.</span></span></a><p>More time with little learners.<br>Closer connections with families.</p></div><div><b>Explore</b><a href="#how">How it works</a><a href="#quiet">Quiet Classroom</a><a href="#experience">Role previews</a><a href="'+go('pricing')+'">Plans & pricing</a></div><div><b>Important</b><a href="#privacy">Child privacy</a><a href="#questions">FAQ</a><a href="#teacher-time">Time calculator</a></div></div>'+
+ '<div class="ql-footer-bottom"><span>© KiddlyNest · Built for everyday childhood.</span><span>✦ Little moments. Big futures.</span></div></footer>';
  app.innerHTML='<div class="ql-page">'+nav+'<main>'+hero+strip+how+momentsSection+relaySection+quiet+featureHtml+preview+trust+time+questions+'</main>'+footer+portalAccess+'</div>';
  const portalDialog=document.getElementById('sign-in');
  document.getElementById('ql-open-portals').onclick=()=>portalDialog.showModal();

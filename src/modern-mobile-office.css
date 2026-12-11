@@ -1,4 +1,4 @@
-/* BrightPath mobile navigation, family office and daycare calendar */
+/* KiddlyNest mobile navigation, family office and daycare calendar */
 .bp-office-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
 .bp-office-sidebar,.bp-office-conversation{background:#fff;border:1px solid #e1ece7;border-radius:22px;box-shadow:0 9px 23px #2e57500b;min-width:0;overflow:hidden}
 .bp-office-sidebar{padding:12px;max-height:670px;overflow:auto}

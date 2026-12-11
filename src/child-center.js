@@ -51,7 +51,7 @@ export async function renderChildProfiles(ctx){
  const detailsView=(id)=>{
   const child=children.find(c=>c.id===id);if(!child)return empty('🧸','No child selected','Choose a child to see their profile.');
   const d=known.get(id),klass=classes.find(c=>c.id===child.class_id)?.name||'Unassigned';
-  return '<div class="bp-profile-hero">'+portrait(child,d)+'<div><span class="bp-overline">MY BRIGHTPATH PROFILE</span><h2>'+e(child.full_name)+'</h2>'+
+  return '<div class="bp-profile-hero">'+portrait(child,d)+'<div><span class="bp-overline">MY KIDDLYNEST PROFILE</span><h2>'+e(child.full_name)+'</h2>'+
    '<p>'+e(klass)+' · '+e(age(d?.date_of_birth))+'</p><div class="bp-profile-tags">'+pill(child.photo_consent?'📸 Photos allowed':'📷 Photos off',child.photo_consent?'green':'neutral')+' '+pill(child.video_consent?'🎥 Videos allowed':'🎞️ Videos off',child.video_consent?'green':'neutral')+'</div></div></div>'+
    '<div class="bp-profile-info-grid">'+
     [['🎂','Birthday',d?.date_of_birth?dateLabel(d.date_of_birth):'Not recorded'],

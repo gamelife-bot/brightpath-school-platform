@@ -22,7 +22,7 @@ export async function renderDevices({db,reload,timeZone}){
   '<form class="mw-form" id="tracker-pair">'+
   field('Student',select('tracker-student','<option value="">Select a student</option>'+students.map(student=>option(student.id,student.name)).join(''),'required'))+
   field('Pairing code',input('tracker-code','Enter the code supplied with the tracker','text','required maxlength="86" autocomplete="off" autocapitalize="off" spellcheck="false"'))+
-  '<label class="mw-check-label"><input type="checkbox" required name="consent">I authorize BrightPath to receive the tracker’s location and show the latest report in my account.</label>'+
+  '<label class="mw-check-label"><input type="checkbox" required name="consent">I authorize KiddlyNest to receive the tracker’s location and show the latest report in my account.</label>'+
   button('Pair device','tracker-pair-submit','primary','type="submit"')+'</form>'):
   empty('🎒','No eligible students linked','Ask your school to verify your guardian link and record the required consent.');
  return {

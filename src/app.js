@@ -20,7 +20,7 @@ const itemOpt=(id,name)=>'<option value="'+h(id)+'">'+h(name)+'</option>';
 const asDate=x=>new Date(x).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
 const empty=(t='Updates will appear here.')=>'<div class="empty">'+h(t)+'</div>';
 const msg=(txt,type='notice')=>'<div class="notice '+(type==='err'?'err':type==='warn'?'warn':'')+'">'+h(txt)+'</div>';
-const brand=()=>'<a class="logo brand-home" href="'+url('home/')+'" aria-label="BrightPath — back to homepage">✦ brightpath<b>.</b></a>';
+const brand=()=>'<a class="logo brand-home" href="'+url('home/')+'" aria-label="KiddlyNest — back to homepage">✦ KiddlyNest<b>.</b></a>';
 function errText(err){return err?.message||err?.details||String(err)||'Something went wrong'}
 function check(result){if(result?.error)throw new Error(errText(result.error));return result?.data}
 async function renderLanding(){
@@ -64,7 +64,7 @@ async function renderLanding(){
 }
 function renderPricing(){renderMarketing(app,ROOT,'pricing')}
 function shell(body,title=portalLabel[portal]){
- app.innerHTML='<div class="portal"><header class="portal-header"><div>'+brand()+'<div class="portal-name">'+h(title)+'</div></div><div id="user-actions"></div></header><main class="portal-main" id="workspace"><div id="logout-status" role="alert"></div>'+body+'</main><footer class="foot">© BrightPath</footer></div>';
+ app.innerHTML='<div class="portal"><header class="portal-header"><div>'+brand()+'<div class="portal-name">'+h(title)+'</div></div><div id="user-actions"></div></header><main class="portal-main" id="workspace"><div id="logout-status" role="alert"></div>'+body+'</main><footer class="foot">© KiddlyNest</footer></div>';
  if(currentUser){
   $('user-actions').innerHTML='<span style="font-size:13px;color:#c5dedf;margin-right:12px">'+h(currentUser.email||'')+'</span><button class="btn small" id="logout">Sign out</button>';
   $('logout').onclick=logout;
@@ -105,7 +105,7 @@ function renderAuth(mode='signin',note='',email=''){
   const sendCode=async()=>{
    const address=emailValue();
    check(await db.auth.emailOtp.requestPasswordReset({email:address}));
-   renderAuth('reset','If this email has a BrightPath account, a reset code will arrive shortly.',address);
+   renderAuth('reset','If this email has a KiddlyNest account, a reset code will arrive shortly.',address);
   };
   $('recovery-form').onsubmit=event=>{
    event.preventDefault();
@@ -158,7 +158,7 @@ function renderAuth(mode='signin',note='',email=''){
      renderAuth('verify','Verify your email before signing in. You can request a new code below.',email);
      return;
     }
-    await enterPortal({note:'Your browser did not keep the session. Check whether it allows cookies for BrightPath and try again.',email});
+    await enterPortal({note:'Your browser did not keep the session. Check whether it allows cookies for KiddlyNest and try again.',email});
    }
   });
  };

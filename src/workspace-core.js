@@ -117,7 +117,7 @@ export async function launchWorkspace({db,user,role,context,root,logout,photoDat
  }
  const memberships=(context?.memberships||[]).filter(m=>m.role===role&&m.active);
  const schoolPicker=memberships.length>1?'<select id="mw-school" aria-label="Select school">'+memberships.map(m=>option(m.school_id,m.school_name)).join('')+'</select>':(memberships[0]?'<span class="mw-school-name">'+escapeHtml(memberships[0].school_name)+'</span>':'');
- const logo='<a class="logo brand-home mw-brand" href="'+root+'home/" aria-label="BrightPath homepage">✦ <strong>brightpath<span>.</span></strong></a>';
+ const logo='<a class="logo brand-home mw-brand" href="'+root+'home/" aria-label="KiddlyNest homepage">✦ <strong>KiddlyNest<span>.</span></strong></a>';
  const playfulIcons={relay:'🌈',overview:'🏡',setup:'🌻',notifications:'🔔',schools:'🏫',classes:'🧩',students:'🧒',children:'🧒',profiles:'🧸',people:'👥',teachers:'🍎',parents:'💛',families:'👨‍👩‍👧',care:'☀️',quickcare:'✨',admin_inbox:'💌',family_notices:'📮',signatures:'✍️',feedback:'💛',events:'🗓️',quiet:'🌿',staffing:'🍎',guardian_changes:'👨‍👩‍👧',medications:'💊',privacy:'🛡️',milestones:'🌱',moments:'📸',daily_summary:'📔',messages:'💌',incidents:'🩹',pickup:'🎒',attendance:'📝',activities:'🎨',announcements:'📣',billing:'💳',settings:'⚙️',support:'💬',publish:'✏️',gradebook:'🌟',journal:'📔',membership:'💛'};
  const navEntry=(id,name,ico)=>'<button type="button" data-mw-page="'+id+'" class="mw-navitem" aria-current="false"><span class="mw-navico" aria-hidden="true">'+(role==='owner'?ico:(playfulIcons[id]||ico))+'</span><span>'+escapeHtml(name)+'</span>'+(id==='notifications'?'<span id="mw-nav-notifications" class="bp-notification-dot" hidden></span>':'')+'</button>';
  const navMap=new Map(nav.map(([id,name,ico])=>[id,[name,ico]]));
@@ -139,7 +139,7 @@ export async function launchWorkspace({db,user,role,context,root,logout,photoDat
  const desktopFind='<div class="bp-nav-find"><label for="bp-section-search">🔎 Find a section</label>'+
   '<input id="bp-section-search" type="search" placeholder="Search pages…" autocomplete="off" aria-controls="mw-navigation-list">'+
   '<p id="bp-nav-find-count" role="status" aria-live="polite"></p></div>';
- const mobileMenu='<div class="bp-mobile-overlay" id="bp-mobile-overlay" hidden></div><div class="bp-mobile-sheet" id="bp-mobile-sheet" role="dialog" aria-modal="true" aria-label="All BrightPath sections" hidden>'+ 
+ const mobileMenu='<div class="bp-mobile-overlay" id="bp-mobile-overlay" hidden></div><div class="bp-mobile-sheet" id="bp-mobile-sheet" role="dialog" aria-modal="true" aria-label="All KiddlyNest sections" hidden>'+
   '<div class="bp-mobile-sheet-head"><b>All sections</b><button id="bp-mobile-close" type="button" aria-label="Close menu">✕</button></div>'+mobileFind+'<div class="bp-mobile-sheet-scroll" id="bp-mobile-menu-list">'+
   (groups||[]).map(([group,ids])=>'<section class="bp-mobile-menu-section"><h3>'+escapeHtml(group)+'</h3>'+ids.filter(id=>navMap.has(id)).map(id=>{
    const [name,ico]=navMap.get(id);return '<button type="button" data-bp-mobile-menu="'+id+'"><span>'+(role==='owner'?ico:(playfulIcons[id]||ico))+'</span>'+escapeHtml(name)+'<span class="bp-mobile-menu-arrow">›</span></button>'
@@ -151,7 +151,7 @@ export async function launchWorkspace({db,user,role,context,root,logout,photoDat
   '<div class="mw-side-footer"><div class="mw-avatar">'+initial(user.name||user.email)+'</div><div><b>'+escapeHtml(user.name||'My account')+'</b><span>'+escapeHtml(roleTitle[role])+'</span></div></div></aside>'+
   '<div class="mw-main"><header class="mw-topbar"><div class="mw-mobile-brand">'+logo+'</div><div class="mw-location"><span class="mw-location-dot"></span> '+escapeHtml(roleTitle[role])+' workspace <span class="bp-top-doodle" aria-hidden="true">✦</span></div>'+
   '<div class="mw-top-actions">'+(role!=='owner'?'<button class="bp-top-notice" id="mw-open-notifications" aria-label="Open notifications" title="Notifications">🔔 <span id="mw-notification-count" hidden></span></button>':'')+schoolPicker+'<span class="mw-region-clock" id="mw-region-clock" aria-label="School timezone"></span><span class="mw-user-email">'+escapeHtml(user.email||'')+'</span><button id="mw-logout" class="mw-btn mw-btn-outline mw-logout">Sign out</button></div></header>'+
-  '<main class="mw-content" id="workspace"><div id="panel-content"></div></main><footer class="mw-bottom"><span>© BrightPath</span><a href="'+root+'home/">Back to website</a></footer></div>'+
+  '<main class="mw-content" id="workspace"><div id="panel-content"></div></main><footer class="mw-bottom"><span>© KiddlyNest</span><a href="'+root+'home/">Back to website</a></footer></div>'+
   mobileFooter+mobileMenu+'<div id="mw-notice" class="mw-toast" hidden role="status" aria-live="polite"></div></div>';
  const contextObj={
   db,user,role,root,context,photoData,
@@ -172,7 +172,7 @@ export async function launchWorkspace({db,user,role,context,root,logout,photoDat
    if(previousUnread!==null&&unread>previousUnread&&document.visibilityState==='hidden'&&
        typeof Notification!=='undefined'&&Notification.permission==='granted'&&
        window.localStorage?.getItem('bp-notice-browser-'+user.id+'-'+school)==='yes'){
-     try{const popup=new Notification('New BrightPath update',{body:'Open BrightPath to read your private school message.',tag:'bp-update-'+school});popup.onclick=()=>window.focus()}catch{}
+     try{const popup=new Notification('New KiddlyNest update',{body:'Open KiddlyNest to read your private school message.',tag:'bp-update-'+school});popup.onclick=()=>window.focus()}catch{}
    }
    previousUnread=unread;
    const badge=document.getElementById('mw-notification-count');

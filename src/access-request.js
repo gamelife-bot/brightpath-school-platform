@@ -10,7 +10,7 @@ export async function renderAccessPending(params,{confirmedSchool=null,confirmed
  const renderDenied=opts=>renderAccessPending(params,opts);
  const isOwner=context?.is_owner===true;
  const heading=isOwner?'Your owner account is active':portal==='owner'?'Owner access required':'School access pending';
- const detail=isOwner?'Use your platform-owner dashboard to register a school and appoint its school administrator.':portal==='owner'?'Sign in with your authorized platform-owner account.':portal==='school_admin'?'The BrightPath platform owner must approve your school administrator account.':portal==='teacher'?'Choose your school to request teacher access.':'Choose your daycare or preschool to request parent access.';
+ const detail=isOwner?'Use your platform-owner dashboard to register a school and appoint its school administrator.':portal==='owner'?'Sign in with your authorized platform-owner account.':portal==='school_admin'?'The KiddlyNest platform owner must approve your school administrator account.':portal==='teacher'?'Choose your school to request teacher access.':'Choose your daycare or preschool to request parent access.';
  const ownerButton=isOwner?'<a class="btn" href="'+url('owner/')+'">Open owner dashboard ↗</a>':'';
  let requestPanel='',schools=[],requests=[];
  if(!isOwner&&(portal==='teacher'||portal==='parent')){
@@ -28,7 +28,7 @@ export async function renderAccessPending(params,{confirmedSchool=null,confirmed
     '<div class="bp-application-success" role="status"><strong>✓ Request sent to the school administrator</strong><p>Your application has been recorded for '+h(schools.find(s=>s.id===confirmedSchool)?.name||'your selected school')+'.</p></div>':'';
   requestPanel='<section class="card bp-application-card" style="margin-top:18px"><h2>Request '+(portal==='teacher'?'teacher':'parent')+' approval</h2>'+confirmed+
    (schools.length?'<form id="bp-request-access"><label class="field">Select your '+(portal==='parent'?'child’s daycare or preschool':'school')+'<select class="form-control" id="bp-request-school" required><option value="">Choose your school</option>'+schools.map(s=>'<option value="'+h(s.id)+'" '+(s.id===confirmedSchool?'selected':'')+'>'+h(s.name)+'</option>').join('')+'</select></label><button class="btn" type="submit">'+(portal==='parent'?'Request parent approval':'Request teacher approval')+'</button><div id="bp-request-note" role="status" aria-live="polite"></div></form>':
-    '<p class="muted">'+h(directoryError?'School choices are temporarily unavailable: '+directoryError:'Your school will appear here after it joins BrightPath.')+'</p>')+
+    '<p class="muted">'+h(directoryError?'School choices are temporarily unavailable: '+directoryError:'Your school will appear here after it joins KiddlyNest.')+'</p>')+
    '<div class="bp-application-history"><div class="bp-application-title"><h3>Application status</h3><button class="btn ghost small" id="bp-requests-refresh" type="button">Refresh status</button></div>'+
    (priorRequests||'<p class="muted">No application submitted yet.</p>')+
    (historyError?'<p class="smallnote">Previous applications could not be loaded right now. You can still submit a new request.</p>':'')+'</div>'+

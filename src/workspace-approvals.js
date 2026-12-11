@@ -60,7 +60,7 @@ export async function renderSchoolApprovals(ctx,kind){
  box('Approve by registered email',
  '<form class="mw-form" id="mw-direct-approve">'+
   field(isTeacher?'Teacher email':'Parent email',input('mw-approve-email',isTeacher?'teacher@school.edu':'parent@email.com','email','required'))+
-  '<p class="mw-fine">Use this when the person has already registered and verified their BrightPath account.</p>'+
+  '<p class="mw-fine">Use this when the person has already registered and verified their KiddlyNest account.</p>'+
   button('Approve '+noun,'mw-direct-approve-button','primary','type="submit"')+'</form>')+
  box(isTeacher?'Assign an approved teacher':'Connect an approved parent',
  isTeacher?

@@ -16,7 +16,7 @@ const factualSummary=(data)=>{
  for(const item of (data.milestones||[]))lines.push('🌱 Observed: '+item.title);
  if(Number(data.media_count)>0)lines.push('📷 '+data.media_count+' permitted private photo/video item(s) were recorded.');
  if(data.pickup)lines.push(data.pickup.relay_confirmed?'✅ School pickup contact and identity check recorded.':'🎒 A school pickup record exists; the Care Relay confirmation is not recorded.');
- if(lines.length===1)lines.push('No additional care or learning events were recorded in BrightPath for this date.');
+ if(lines.length===1)lines.push('No additional care or learning events were recorded in KiddlyNest for this date.');
  return lines.join('\n');
 };
 const hero=(title,description,variant='parent')=>
