@@ -30,7 +30,7 @@ export async function renderDevices({db,reload,timeZone}){
    banners('info','Tracker reports show the last location of the device. School staff verify pickup separately.')+
    '<div class="bp-arrivalane-tracker-shop">'+
      '<div><strong>Need a school-bag tracker or daycare wristband?</strong>'+
-     '<p>BrightPath supports compatible Arrivalane GPS devices after provisioning. Choose an Arrivalane tracker, then return here with your private pairing code. Your verified guardian account controls its location.</p></div>'+
+     '<p>KiddlyNest supports compatible Arrivalane GPS devices after provisioning. Choose an Arrivalane tracker, then return here with your private pairing code. Your verified guardian account controls its location.</p></div>'+
      '<div class="bp-arrivalane-shop-actions"><a href="https://arrivalane.com/trackers?type=SCHOOL_BAG_GPS&amp;usage=BRIGHTPATH#request-trackers" target="_blank" rel="noopener noreferrer">Explore trackable school bags ↗</a>'+
      '<a href="https://arrivalane.com/trackers?type=DAYCARE_WRISTBAND_GPS&amp;usage=BRIGHTPATH#request-trackers" target="_blank" rel="noopener noreferrer">Explore daycare wristbands ↗</a></div>'+
    '</div>'+
